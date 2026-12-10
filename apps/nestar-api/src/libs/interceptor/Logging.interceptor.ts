@@ -7,14 +7,14 @@ import { tap } from 'rxjs/operators';
 
 @Injectable()
 export class LoggingInterceptor implements NestInterceptor {
-  private readonly logger: Logger = new Logger();
+  private readonly logger: Logger = new Logger();   // request va response larni chiroyli tarzda terminalda chop etamiz.
 
   public intercept(
     context: ExecutionContext,
     next: CallHandler,
   ): Observable<any> {
-    const recordTime = Date.now();
-    const requestType = context.getType<GqlContextType>();
+    const recordTime = Date.now();                         // Request arrived time
+    const requestType = context.getType<GqlContextType>(); // Request type aniqlash uchun
 
     if (requestType === 'http') {
       /* Develop if needed! */
@@ -41,6 +41,6 @@ export class LoggingInterceptor implements NestInterceptor {
   }
 
   private stringify(context: ExecutionContext): string {
-    return JSON.stringify(context).slice(0, 75);
+    return JSON.stringify(context).slice(0, 77);
   }
 }
