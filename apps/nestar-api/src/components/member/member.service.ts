@@ -8,15 +8,17 @@ import { MemberStatus } from '../../libs/enums/member.enum';
 
 @Injectable()
 export class MemberService {
-  constructor(@InjectModel('Member') private readonly memberModel: Model<Member>) { }
+  constructor(@InjectModel('Member') private readonly memberModel: Model<Member>) { } // Model<Member> Member nomli dto ni chaqiryapmiz
+  // Tepada Member schemaModel ga murojaat qildi.
 
-  public async signup(input: MemberInput): Promise<Member> {
+  public async signup(input: MemberInput): Promise<Member> {  // <Member> Member nomli dto 
     // TODO: Hash password
     try {
-      const result = await this.memberModel.create(input);
+      const result = await this.memberModel.create(input);  // kirib kelgan inputimizni argument sifatida pass qilamiz.
       // TODO: Authentication via TOKEN
-      return result;
-    } catch (err) {
+      return result;  // bu Memberni olib beradi.
+    } catch (err) { // memberModel.create da hosil boladigan error standard error emas,
+      //  shuning uchun biz buyerda try/catch ishlatamiz
       console.log('Error, Service.model:', err);
       throw new BadRequestException(Message.USED_MEMBER_NICK_OR_PHONE);
     }
@@ -26,7 +28,7 @@ export class MemberService {
     const { memberNick, memberPassword } = input;
     const response: Member = await this.memberModel
       .findOne({ memberNick: memberNick })
-      .select('+memberPassword')
+      .select('+memberPassword')      // memberPasswordni olib beradi va pastda compare qiladi.
       .exec();
 
     if (!response || response.memberStatus === MemberStatus.DELETE) {

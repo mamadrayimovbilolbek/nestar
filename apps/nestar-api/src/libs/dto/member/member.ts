@@ -2,7 +2,7 @@ import { Field, Int, ObjectType } from '@nestjs/graphql';
 import { ObjectId } from 'mongoose';
 import { MemberAuthType, MemberStatus, MemberType } from '../../enums/member.enum';
 
-@ObjectType()
+@ObjectType()    // Bu backenddan chiqadigan ma'lumotlar uchun
 export class Member {
   @Field(() => String)
   _id: ObjectId;
@@ -22,9 +22,9 @@ export class Member {
   @Field(() => String)
   memberNick: string;
 
-  memberPassword?: string;
+  memberPassword?: string;  // Tashqi olamga password chiqmasligi uchun @Field yozmadik.
 
-  @Field(() => String, { nullable: true })
+  @Field(() => String, { nullable: true }) // Bo'lmasligi ham mumkin. 
   memberFullName?: string;
 
   @Field(() => String)
@@ -36,7 +36,7 @@ export class Member {
   @Field(() => String, { nullable: true })
   memberDesc?: string;
 
-  @Field(() => Int)
+  @Field(() => Int)   // Int => @nestjs/graphql dan kelgan type.
   memberProperties: number;
 
   @Field(() => Int)

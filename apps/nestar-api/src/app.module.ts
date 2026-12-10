@@ -11,8 +11,8 @@ import { T } from './libs/types/common';
 
 @Module({
   imports: [
-    ConfigModule.forRoot(),
-    GraphQLModule.forRoot({
+    ConfigModule.forRoot(),   // .env fileni o'qish uchun yordamga keladi.
+    GraphQLModule.forRoot({   // 
       driver: ApolloDriver,
       playground: true,
       uploads: false,
@@ -27,8 +27,8 @@ import { T } from './libs/types/common';
         return graphQLFormattedError;
       }
     }),
-    ComponentsModule,
-    DatabaseModule
+    ComponentsModule,   // asosiy business logiclar va main qism
+    DatabaseModule      // Databasaga ulanish
   ],
   controllers: [AppController],
   providers: [AppService, AppResolver],

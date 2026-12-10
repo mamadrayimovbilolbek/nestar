@@ -39,7 +39,7 @@ const MemberSchema = new Schema(
 
     memberPassword: {
       type: String,
-      select: false,
+      select: false,  // by default it doesn't give
       required: true,
     },
 
@@ -120,6 +120,6 @@ const MemberSchema = new Schema(
     },
   },
   { timestamps: true, collection: 'members' },
-);
+);  // timestamps: true => createdAt / updatedAt larni automatic qoyib beradi.
 
 export default MemberSchema;

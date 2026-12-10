@@ -2,7 +2,7 @@ import { Field, InputType } from '@nestjs/graphql';
 import { IsNotEmpty, IsOptional, Length } from 'class-validator';
 import { MemberAuthType, MemberType } from '../../enums/member.enum';
 
-@InputType()
+@InputType()    // Bu frontenddan backendga kiradigan ma'lumotlar uchun
 export class MemberInput {
   @IsNotEmpty()
   @Length(3, 12)
@@ -19,7 +19,7 @@ export class MemberInput {
   memberPhone: string;
 
   @IsOptional()
-  @Field(() => MemberType, { nullable: true })
+  @Field(() => MemberType, { nullable: true })  // Bo'lmasligi ham mumkin. 
   memberType?: MemberType;
 
   @IsOptional()
