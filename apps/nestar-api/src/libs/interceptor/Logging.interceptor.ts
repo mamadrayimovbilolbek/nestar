@@ -14,10 +14,19 @@ export class LoggingInterceptor implements NestInterceptor {
     next: CallHandler,
   ): Observable<any> {
     const recordTime = Date.now();                         // Request arrived time
-    const requestType = context.getType<GqlContextType>(); // Request type aniqlash uchun
+    const requestType = context.getType<GqlContextType>(); // Request type 
 
     if (requestType === 'http') {
-      /* Develop if needed! */
+      return next.handle().pipe(
+        tap((response) => {
+          const responseTime = Date.now() - recordTime;
+
+          this.logger.log(
+            `${this.stringify(response)} - ${responseTime}ms`,
+            'RESPONSE',
+          );
+        }),
+      );
     } else if (requestType === 'graphql') {
       /* (1) Print Request */
       const gqlContext = GqlExecutionContext.create(context);
@@ -38,6 +47,7 @@ export class LoggingInterceptor implements NestInterceptor {
         }),
       );
     }
+    return next.handle();
   }
 
   private stringify(context: ExecutionContext): string {

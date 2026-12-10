@@ -12,12 +12,12 @@ import { T } from './libs/types/common';
 @Module({
   imports: [
     ConfigModule.forRoot(),   // .env fileni o'qish uchun yordamga keladi.
-    GraphQLModule.forRoot({   // 
+    GraphQLModule.forRoot({
       driver: ApolloDriver,
       playground: true,
       uploads: false,
       autoSchemaFile: true,
-      formatError: (error: T) => {
+      formatError: (error: T) => {     // GraphQL xatolarini formatlaydi.
         const graphQLFormattedError = {
           code: error?.extensions.code,
           message:
