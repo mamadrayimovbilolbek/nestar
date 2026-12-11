@@ -21,6 +21,8 @@ export class MemberService {
     try {
       const result = await this.memberModel.create(input);  // kirib kelgan inputimizni argument sifatida pass qilamiz.
       // TODO: Authentication via TOKEN
+      result.accessToken = await this.authService.createToken(result);
+
       return result;  // bu Memberni olib beradi.
     } catch (err) { // memberModel.create da hosil boladigan error standard error emas,
       //  shuning uchun biz buyerda try/catch ishlatamiz
@@ -45,6 +47,7 @@ export class MemberService {
     // TODO: Compare passwords
     const isMatch = await this.authService.comparePasswords(input.memberPassword, response.memberPassword);
     if (!isMatch) throw new InternalServerErrorException(Message.WRONG_PASSWORD);
+    response.accessToken = await this.authService.createToken(response);
 
     return response;
   }
