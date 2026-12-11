@@ -5,14 +5,19 @@ import { Member } from '../../libs/dto/member/member';
 import { LoginInput, MemberInput } from '../../libs/dto/member/member.input';
 import { Message } from '../../libs/enums/common.enum';
 import { MemberStatus } from '../../libs/enums/member.enum';
+import { AuthService } from '../auth/auth.service';
 
 @Injectable()
 export class MemberService {
-  constructor(@InjectModel('Member') private readonly memberModel: Model<Member>) { } // Model<Member> Member nomli dto ni chaqiryapmiz
+  constructor(
+    @InjectModel('Member') private readonly memberModel: Model<Member>,
+    private authService: AuthService,
+  ) { } // Model<Member> Member nomli dto ni chaqiryapmiz
   // Tepada Member schemaModel ga murojaat qildi.
 
   public async signup(input: MemberInput): Promise<Member> {  // <Member> Member nomli dto 
     // TODO: Hash password
+    input.memberPassword = await this.authService.hashPassword(input.memberPassword);
     try {
       const result = await this.memberModel.create(input);  // kirib kelgan inputimizni argument sifatida pass qilamiz.
       // TODO: Authentication via TOKEN
@@ -38,7 +43,7 @@ export class MemberService {
     }
 
     // TODO: Compare passwords
-    const isMatch = memberPassword === response.memberPassword;
+    const isMatch = await this.authService.comparePasswords(input.memberPassword, response.memberPassword);
     if (!isMatch) throw new InternalServerErrorException(Message.WRONG_PASSWORD);
 
     return response;
