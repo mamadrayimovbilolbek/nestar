@@ -4,11 +4,12 @@ import { MemberAuthType, MemberStatus, MemberType } from '../../enums/member.enu
 import { Direction } from '../../enums/common.enum';
 import { availableAgentSorts, availableMemberSorts } from '../../config';
 
+
 @InputType()    // Bu frontenddan backendga kiradigan ma'lumotlar uchun
 export class MemberInput {
-  @IsNotEmpty()
+  @IsNotEmpty()      // // Pipe shu qoidalarni o’qiydi. 
   @Length(3, 12)
-  @Field(() => String)
+  @Field(() => String)  // @Field(...) dekoratorlari esa boshqa vazifada: GraphQL schema uchun (tur va nullable).
   memberNick: string;
 
   @IsNotEmpty()
@@ -30,7 +31,7 @@ export class MemberInput {
 }
 
 @InputType()
-export class LoginInput {
+export class LoginInput {  // Login bolayotganda inputga qanday ma'lumotlar oladi..
   @IsNotEmpty()
   @Length(3, 12)
   @Field(() => String)
@@ -62,7 +63,7 @@ export class AgentsInquiry {
   limit: number;
 
   @IsOptional()
-  @IsIn(availableAgentSorts)
+  @IsIn(availableAgentSorts)   // config.ts fileda yozib buyerda qisqa qilib ishlatdik
   @Field(() => String, { nullable: true })
   sort?: string;
 
@@ -103,7 +104,7 @@ export class MembersInquiry {
   limit: number;
 
   @IsOptional()
-  @IsIn(availableMemberSorts)
+  @IsIn(availableMemberSorts)  // config.ts fileda yozib buyerda qisqa qilib ishlatdik
   @Field(() => String, { nullable: true })
   sort?: string;
 

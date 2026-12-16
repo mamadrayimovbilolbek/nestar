@@ -4,9 +4,9 @@ import { ValidationPipe } from '@nestjs/common';
 import { LoggingInterceptor } from './libs/interceptor/Logging.interceptor';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
-  app.useGlobalPipes(new ValidationPipe());
-  app.useGlobalInterceptors(new LoggingInterceptor());
-  await app.listen(process.env.PORT_API ?? 3000);
+  const app = await NestFactory.create(AppModule); // Argument sifatida pass qilyapmiz.
+  app.useGlobalPipes(new ValidationPipe());        // Middleware: ValidationPipe larni shu yerda global qildik.
+  app.useGlobalInterceptors(new LoggingInterceptor()); // Middleware: LoggingInterceptor larni shu yerda global qildik.
+  await app.listen(process.env.PORT_API ?? 3000); // .env dan tegishli portni izlaydi yoq bolsa 3000 ga uzatadi.
 }
 bootstrap();
