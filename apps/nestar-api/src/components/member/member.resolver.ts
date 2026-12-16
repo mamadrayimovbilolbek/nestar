@@ -133,7 +133,7 @@ export class MemberResolver {
   public async imagesUploader(
     @Args('files', { type: () => [GraphQLUpload] })
     files: Promise<FileUpload>[],
-    @Args('target') target: String,
+    @Args('target') target: String,  // target orqali serverga jo'natyapgan imageni qaysi manzilga saqlashni belgiilab ketyapmiz
   ): Promise<string[]> {
     console.log('Mutation: imagesUploader');
 
