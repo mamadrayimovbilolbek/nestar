@@ -151,11 +151,11 @@ export class MemberService {
     console.log('match:', match);
 
     const result = await this.memberModel
-      .aggregate([
+      .aggregate([        // Aggregation pipeline
         { $match: match },
         { $sort: sort },
         {
-          $facet: {
+          $facet: {    // facet => Aggregation query setlarni hosil qilib beradi.
             list: [{ $skip: (input.page - 1) * input.limit }, { $limit: input.limit }],
             metaCounter: [{ $count: 'total' }],
           },
