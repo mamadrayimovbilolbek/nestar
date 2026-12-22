@@ -80,6 +80,17 @@ export class MemberResolver {
     return await this.memberService.getAgents(memberId, input);
   }
 
+  @UseGuards(AuthGuard)
+  @Mutation(() => Member)
+  public async likeTargetMember(
+    @Args('memberId') input: string,
+    @AuthMember('_id') memberId: ObjectId,
+  ): Promise<Member> {
+    console.log("Mutation: likeTargetMember")
+    const likeREfId = shapeIntoMongoObjectId(input);
+    return this.memberService.likeTargetMember(memberId, likeREfId)
+  }
+
   /** ADMIN **/
 
   @Roles(MemberType.ADMIN)
