@@ -81,7 +81,7 @@ export class PropertyResolver {
   ): Promise<Property> {
     console.log("Mutation: likeTargetProperty")
     const likeREfId = shapeIntoMongoObjectId(input);
-    return this.propertyService.likeTargetProperty(memberId, likeREfId)
+    return await this.propertyService.likeTargetProperty(memberId, likeREfId)
   }
 
   /** ADMIN logics**/
