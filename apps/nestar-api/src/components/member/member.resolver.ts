@@ -113,18 +113,18 @@ export class MemberResolver {
 
   @UseGuards(AuthGuard)
   @Mutation((returns) => String)
-  public async imageUploader(
-    @Args({ name: 'file', type: () => GraphQLUpload })
-    { createReadStream, filename, mimetype }: FileUpload,
-    @Args('target') target: String,
+  public async imageUploader(      // multerda => reactga asoslangan bo'lsa,
+    @Args({ name: 'file', type: () => GraphQLUpload }) //  bunda GraphQL texnologiyasiga asoslanib yozamiz
+    { createReadStream, filename, mimetype }: FileUpload, // FileUploadga tegishli narsalarni distruction qildik
+    @Args('target') target: String, // o'zimiz yaratib oldik
   ): Promise<string> {
     console.log('Mutation: imageUploader');
 
     if (!filename) throw new Error(Message.UPLOAD_FAILED);
-    const validMime = validMimeTypes.includes(mimetype);
+    const validMime = validMimeTypes.includes(mimetype);  // config.ts filedagi required formatlar
     if (!validMime) throw new Error(Message.PROVIDE_ALLOWED_FORMAT);
 
-    const imageName = getSerialForImage(filename);
+    const imageName = getSerialForImage(filename); // rasm uchun random nom hosil qilyapmiz
     const url = `uploads/${target}/${imageName}`;
     const stream = createReadStream();
 

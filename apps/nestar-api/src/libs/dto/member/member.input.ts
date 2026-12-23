@@ -5,11 +5,13 @@ import { Direction } from '../../enums/common.enum';
 import { availableAgentSorts, availableMemberSorts } from '../../config';
 
 
+//  BU FILE 	Kiruvchi ma’lumotlar strukturasini belgilaydi
+
 @InputType()    // Bu frontenddan backendga kiradigan ma'lumotlar uchun
 export class MemberInput {
   @IsNotEmpty()      // // Pipe shu qoidalarni o’qiydi. 
   @Length(3, 12)
-  @Field(() => String)  // @Field(...) dekoratorlari esa boshqa vazifada: GraphQL schema uchun (tur va nullable).
+  @Field(() => String)  // @Field(...) GraphQL schema'dagi field va uning ma’lumot turini belgilovchi decorator.
   memberNick: string;
 
   @IsNotEmpty()
@@ -54,13 +56,13 @@ class AISearch {
 export class AgentsInquiry {
   @IsNotEmpty()
   @Min(1)
-  @Field(() => Int)
+  @Field(() => Int) // Int =>Faqat butun son && number => Butun va kasr son ya'ni 1.5, 25.7, 100
   page: number;
 
   @IsNotEmpty()
   @Min(1)
-  @Field(() => Int)
-  limit: number;
+  @Field(() => Int) // nega ikkita type ==> GraphQL type
+  limit: number; // nega ikkita type ==> TypeScript type
 
   @IsOptional()
   @IsIn(availableAgentSorts)   // config.ts fileda yozib buyerda qisqa qilib ishlatdik

@@ -89,7 +89,7 @@ export class MemberService {
     };
     const targetMember = await this.memberModel
       .findOne(search)
-      .lean()
+      .lean()  // vazifasi yaratilgan objectni "targetMember" modify qilish.
       .exec();
 
     if (!targetMember)

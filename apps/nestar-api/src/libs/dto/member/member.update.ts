@@ -3,6 +3,8 @@ import { IsNotEmpty, IsOptional, Length } from 'class-validator';
 import { MemberStatus, MemberType } from '../../enums/member.enum';
 import { ObjectId } from 'mongoose';
 
+//BU FILE => Yangilash uchun kiruvchi ma’lumotlar strukturasini belgilaydi.
+
 @InputType()
 export class MemberUpdate {
   @IsNotEmpty()

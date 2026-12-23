@@ -3,7 +3,9 @@ import { ObjectId } from 'mongoose';
 import { MemberAuthType, MemberStatus, MemberType } from '../../enums/member.enum';
 import { MeLiked } from '../like/like';
 
-@ObjectType()    // Bu backenddan chiqadigan ma'lumotlar uchun
+//BU FILE => GraphQL orqali qaytariladigan ma’lumotlar strukturasini belgilaydi.
+
+@ObjectType()    // ya'ni backenddan chiqadigan ma'lumotlar uchun
 export class Member {
   @Field(() => String)
   _id: ObjectId;
@@ -23,7 +25,8 @@ export class Member {
   @Field(() => String)
   memberNick: string;
 
-  memberPassword?: string;  // Tashqi olamga password chiqmasligi uchun @Field yozmadik.
+  memberPassword?: string;
+  // Tashqi olamga password chiqmasligi uchun @Field yozmadik.
 
   @Field(() => String, { nullable: true }) // Bo'lmasligi ham mumkin. 
   memberFullName?: string;
