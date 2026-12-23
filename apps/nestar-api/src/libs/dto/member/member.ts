@@ -2,6 +2,7 @@ import { Field, Int, ObjectType } from '@nestjs/graphql';
 import { ObjectId } from 'mongoose';
 import { MemberAuthType, MemberStatus, MemberType } from '../../enums/member.enum';
 import { MeLiked } from '../like/like';
+import { MeFollowed } from '../follow/follow';
 
 //BU FILE => GraphQL orqali qaytariladigan ma’lumotlar strukturasini belgilaydi.
 
@@ -88,6 +89,9 @@ export class Member {
   //** from aggregation **/
   @Field(() => [MeLiked], { nullable: true })
   meLiked?: MeLiked[];
+
+  @Field(() => [MeFollowed], { nullable: true })
+  meFollowed?: MeFollowed[];
 }
 
 @ObjectType()
