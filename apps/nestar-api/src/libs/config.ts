@@ -28,11 +28,29 @@ export const shapeIntoMongoObjectId = (target: any) => {
   return typeof target === 'string' ? new ObjectId(target) : target;
 };
 
-export const lookupMember = {
-  $lookup: {
+export const lookupMember = {  // $lookup — MongoDB'da turli collectionlardagi
+  $lookup: {   //  ma’lumotlarni bog‘lash uchun  ishlatiladigan aggregation operatori.
     from: 'members',
     localField: 'memberId',
     foreignField: '_id',
     as: 'memberData',
+  },
+};
+
+export const lookupFollowingData = {
+  $lookup: {
+    from: 'members',
+    localField: 'followingId',// followingId orqali members collectiondan mos
+    foreignField: '_id',  // memberni topib, followingData array'iga joylashtiradi.
+    as: 'followingData',
+  },
+};
+
+export const lookupFollowerData = {
+  $lookup: {
+    from: 'members',
+    localField: 'followerId',
+    foreignField: '_id',
+    as: 'followerData',
   },
 };
